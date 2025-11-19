@@ -6,7 +6,7 @@ I used the German Credit dataset (UCI) and applied XGBoost for classification, a
 
 ---
 
-## 📌 Project Overview  
+##  Project Overview  
 Financial datasets are sensitive, so explainability is extremely important.  
 In this project, I tried to recreate a simple version of the workflow used in real banking systems:
 
@@ -20,7 +20,7 @@ The final output shows both model performance and explanations that a loan offic
 
 ---
 
-## 🛠️ Tools & Libraries Used
+##  Tools & Libraries Used
 - Python  
 - XGBoost  
 - Scikit-learn  
@@ -31,7 +31,7 @@ The final output shows both model performance and explanations that a loan offic
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 get_labelled_german.py      --> prepares the dataset with a clean target column
@@ -49,20 +49,20 @@ outputs/
 
 ---
 
-## 🎯 Main Steps Completed
+##  Main Steps Completed
 
-### ✔ 1. Data Preparation  
+###  1. Data Preparation  
 The original UCI dataset doesn't have a clean target column, so I created a labeled version where:  
 - 0 = non-default  
 - 1 = default  
 
 All categorical and numeric features were cleaned and encoded.
 
-### ✔ 2. Model Training  
+###  2. Model Training  
 I used XGBoost because it performs well for tabular data.  
 The model was tuned using GridSearchCV with ROC-AUC as the scoring metric.
 
-### ✔ 3. Performance Metrics  
+###  3. Performance Metrics  
 On the test set:  
 - **AUC:** ~0.79  
 - **F1-Score:** ~0.54  
@@ -70,21 +70,21 @@ On the test set:
 
 These numbers are typical for this dataset.
 
-### ✔ 4. Global Interpretability (SHAP)  
+###  4. Global Interpretability (SHAP)  
 SHAP summary plot helped identify the most important features.  
 The top drivers were usually:  
 - loan duration  
 - credit amount  
 - personal_status_sex  
 
-### ✔ 5. Local Interpretability (SHAP + LIME)  
+###  5. Local Interpretability (SHAP + LIME)  
 I selected 5 sample customers:
 - 3 high-risk  
 - 2 low-risk  
 
 For each one, I saved both a SHAP waterfall plot and a LIME explanation file.
 
-### ✔ 6. Fairness / Bias Check  
+###  6. Fairness / Bias Check  
 I checked SHAP dependence plots for:
 - age  
 - personal_status_sex  
@@ -93,7 +93,7 @@ Some slight patterns were visible, which is common for this dataset.
 
 ---
 
-## 📊 Outputs  
+##  Outputs  
 All visual explanations and text explanations are stored inside the `outputs/` folder.
 
 - Global SHAP summary + feature importance  
@@ -101,19 +101,3 @@ All visual explanations and text explanations are stored inside the `outputs/` f
 - LIME text explanations  
 - Bias analysis plots  
 - A full summary report  
-
----
-
-## 🧠 What I Learned  
-- How to combine ML models with explainability tools  
-- How SHAP works for both global and local prediction analysis  
-- How LIME explains individual decisions  
-- How fairness patterns can be checked visually  
-- How credit scoring systems balance performance and interpretability  
-
----
-
-## 📬 Contact  
-If you have feedback or suggestions, feel free to reach out.  
-I'm still learning and always open to improving this project!
-
