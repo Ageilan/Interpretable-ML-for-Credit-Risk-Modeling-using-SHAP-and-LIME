@@ -1,0 +1,22 @@
+Case Index: 12
+Predicted Probability of Default: 0.016
+Predicted Class: 0
+
+Top SHAP Features:
+ - duration: 1.1610
+ - status: 0.7412
+ - credit_history: 0.6425
+ - people_liable: 0.3043
+ - employment_since: 0.2537
+
+Top LIME Features:
+ - duration <= 12.00: -0.1808
+ - 2.00 < credit_history <= 4.00: -0.1492
+ - 1.00 < status <= 3.00: -0.1358
+ - savings <= 0.00: 0.1275
+ - 2.00 < employment_since <= 4.00: -0.0911
+ - 1.00 < personal_status_sex <= 2.00: -0.0843
+ - housing <= 1.00: 0.0765
+ - installment_rate <= 2.00: -0.0563
+ - age > 41.00: 0.0464
+ - property <= 0.00: -0.0436
